@@ -121,7 +121,7 @@ export const inputsSchema = z.object({
   localizacion: z.object({
     habilitada: z.boolean(),
     alternativas: z.array(z.object({ id, nombre: text(120), costoMensual: nonNeg, nota: text(300).optional() })).max(10),
-    criterios: z.array(z.object({ id, nombre: text(120), peso: nonNeg, calificaciones: z.record(nonNeg), justificacion: text(300).default('') })).max(20),
+    criterios: z.array(z.object({ id, nombre: text(120), peso: nonNeg, calificaciones: z.record(z.string(), nonNeg), justificacion: text(300).default('') })).max(20),
   }),
   evaluacion: z.object({
     tmar: rate,
@@ -133,7 +133,7 @@ export const inputsSchema = z.object({
     metodoAmortizacion: z.enum(['frances', 'aleman']),
   }),
   sensibilidad: z.object({
-    escenarios: z.record(z.object({ ventas: nonNeg, costos: nonNeg, inversion: nonNeg, tasa: num })),
+    escenarios: z.record(z.string(), z.object({ ventas: nonNeg, costos: nonNeg, inversion: nonNeg, tasa: num })),
     univariada: z.array(
       z.object({ variable: z.enum(['ventas', 'costos', 'inversion', 'tasa', 'tmar']), etiqueta: z.string(), variaciones: z.array(num) }),
     ),
@@ -142,10 +142,10 @@ export const inputsSchema = z.object({
   }),
 });
 
-export const calculateBodySchema = z.object({ inputs: z.record(z.any()) });
+export const calculateBodySchema = z.object({ inputs: z.record(z.string(), z.any()) });
 
 export const simulateBodySchema = z.object({
-  inputs: z.record(z.any()),
+  inputs: z.record(z.string(), z.any()),
   factores: z.object({
     ventas: nonNeg.max(5).optional(),
     costos: nonNeg.max(5).optional(),
@@ -157,11 +157,11 @@ export const simulateBodySchema = z.object({
 
 export const createProjectSchema = z.object({
   plantilla: z.string().optional(),
-  inputs: z.record(z.any()).optional(),
+  inputs: z.record(z.string(), z.any()).optional(),
   nombre: z.string().trim().max(80).optional(),
 });
 
-export const updateProjectSchema = z.object({ inputs: z.record(z.any()) });
+export const updateProjectSchema = z.object({ inputs: z.record(z.string(), z.any()) });
 
 export const equivalenceBodySchema = z.object({
   factor: z.enum(['FP', 'PF', 'PA', 'AP', 'AF', 'FA']),

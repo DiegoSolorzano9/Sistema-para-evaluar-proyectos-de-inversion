@@ -1,0 +1,17 @@
+# Despliegue en Render (plan gratuito): un solo servicio entrega la API y la aplicación web.
+services:
+  - type: web
+    name: evalua
+    runtime: node
+    plan: free
+    buildCommand: npm run build:prod
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      # Cadena de conexión de Neon; se escribe en el panel de Render, nunca en el código.
+      - key: DATABASE_URL
+        sync: false

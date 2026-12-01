@@ -26,6 +26,26 @@ npm run dev
 npm test
 ```
 
+## Despliegue
+
+Un solo servicio Node entrega la API y la aplicación compilada:
+
+```powershell
+npm run build:prod
+```
+
+```powershell
+npm start
+```
+
+`render.yaml` configura el plan gratuito de Render. Como en ese plan el disco es temporal, los proyectos
+se guardan en PostgreSQL (por ejemplo, el plan gratuito de Neon):
+
+- Si existe la variable de entorno `DATABASE_URL`, se usa PostgreSQL; las tablas se crean solas.
+- Si no existe (desarrollo local), se usa `backend/storage/projects.json`.
+
+La cadena de conexión es secreta: se configura en el panel de Render y no se guarda en el repositorio.
+
 ## Cómo se usa
 
 1. **Mis proyectos**: galería con los proyectos guardados. La primera vez se carga el caso

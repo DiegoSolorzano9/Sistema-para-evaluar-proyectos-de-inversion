@@ -1,12 +1,12 @@
 import { findTemplate, templates } from '../data/templates/index.js';
-import { createJsonRepository } from '../repositories/jsonRepository.js';
+import { createRepository } from '../repositories/index.js';
 import { HttpError } from '../utils/httpError.js';
 import { indicadoresClave, resolverInputs } from './modelService.js';
 
 const SEMILLA = ['edugest'];
 
 /** Casos de uso de proyectos: crear desde plantilla, editar, duplicar y eliminar. */
-export function createProjectService(repository = createJsonRepository('projects.json')) {
+export function createProjectService(repository = createRepository('projects')) {
   let seeded = null;
 
   /** La primera vez que se usa la app se carga el caso EduGest. */
@@ -15,7 +15,10 @@ export function createProjectService(repository = createJsonRepository('projects
       if ((await repository.readAll()) === null) {
         await repository.createMany(SEMILLA.map((id) => ({ plantilla: id, inputs: structuredClone(findTemplate(id).inputs) })));
       }
-    })();
+    })().catch((err) => {
+      seeded = null; // permite reintentar si la base de datos no respondió
+      throw err;
+    });
     return seeded;
   };
 
