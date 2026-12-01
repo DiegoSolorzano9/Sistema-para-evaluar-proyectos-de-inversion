@@ -1,0 +1,156 @@
+/*
+ * Design tokens · paleta "Zafiro y Ámbar"
+ * Azul zafiro intenso como marca, ámbar dorado como acento y joyas de apoyo
+ * (coral, turquesa, ciruela, cielo). Colores vivos sobre neutros fríos y limpios;
+ * superficies planas: los degradados se reservan para indicadores funcionales.
+ */
+:root {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  /* Superficies */
+  --bg: #f4f5fa;
+  --bg-grain: none;
+  --surface: #ffffff;
+  --surface-2: #f8f9fd;
+  --surface-hover: #eef0f8;
+  --border: #e2e5f0;
+  --border-strong: #cdd2e3;
+
+  /* Texto */
+  --text: #141a33;
+  --text-2: #4c5373;
+  --text-3: #8a90aa;
+
+  /* Marca: zafiro */
+  --brand: #2a3fd4;
+  --brand-strong: #1f2fa8;
+  --brand-soft: #e6e9fd;
+  --brand-text: #2536bd;
+
+  /* Acento: ámbar dorado */
+  --accent: #e9a210;
+  --accent-strong: #9a6500;
+  --accent-soft: #fdf3dc;
+  --on-accent: #2b1d00;
+
+  /* Joyas de apoyo */
+  --saffron: #ef5b45; /* coral */
+  --saffron-soft: #fde8e4;
+  --lagoon: #0ea5a0; /* turquesa */
+  --plum: #b42f7e; /* ciruela */
+
+  /* Semánticos */
+  --positive: #0f9a6c;
+  --positive-soft: #dcf5ec;
+  --negative: #e0412f;
+  --negative-soft: #fde6e2;
+  --warning: #d98a00;
+  --warning-soft: #fdf1d8;
+
+  /* Gráficos */
+  --chart-1: #2a3fd4;
+  --chart-2: #e9a210;
+  --chart-3: #0ea5a0;
+  --chart-4: #5b8ff5;
+  --chart-5: #b42f7e;
+  --chart-6: #ef5b45;
+  --chart-muted: #c7cce0;
+  --chart-grid: #eceef6;
+
+  /* Barra lateral */
+  --side-bg: #0f1538;
+  --side-bg-2: #172056;
+  --side-text: #a3abd6;
+  --side-text-strong: #ffffff;
+  --side-border: rgba(255, 255, 255, 0.08);
+
+  /* Bloques destacados (hero): color plano y saturado */
+  --hero-bg: #18227a;
+  --hero-text: #ffffff;
+  --hero-muted: rgba(255, 255, 255, 0.72);
+  --hero-line: rgba(255, 255, 255, 0.16);
+  --hero-chip: rgba(255, 255, 255, 0.12);
+  --hero-accent: #ffc23d;
+  --hero-negative-bg: #7a1f2b;
+  --hero-from: var(--hero-bg);
+  --hero-via: var(--hero-bg);
+  --hero-to: var(--hero-bg);
+
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --shadow-sm: 0 1px 2px rgba(20, 26, 51, 0.05);
+  --shadow: 0 1px 2px rgba(20, 26, 51, 0.04), 0 10px 28px -16px rgba(30, 40, 110, 0.22);
+  --shadow-lg: 0 22px 50px -24px rgba(24, 34, 122, 0.5);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --sidebar-w: 264px;
+  --header-h: 64px;
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0a0d1c;
+  --bg-grain: none;
+  --surface: #11162b;
+  --surface-2: #161c35;
+  --surface-hover: #1c2340;
+  --border: #242c4d;
+  --border-strong: #323b63;
+
+  --text: #eef0fb;
+  --text-2: #a8aeca;
+  --text-3: #6f7698;
+
+  --brand: #7f8fff;
+  --brand-strong: #a3afff;
+  --brand-soft: #1b2252;
+  --brand-text: #a3afff;
+  --accent: #ffbb33;
+  --accent-strong: #ffcd66;
+  --on-accent: #2b1d00;
+  --accent-soft: #33280f;
+  --saffron: #ff7a63;
+  --saffron-soft: #3a1c18;
+  --lagoon: #2fd1c8;
+  --plum: #e45fac;
+
+  --positive: #34d399;
+  --positive-soft: #0f2a22;
+  --negative: #ff6b57;
+  --negative-soft: #3a1915;
+  --warning: #ffbb33;
+  --warning-soft: #33280f;
+
+  --chart-1: #7f8fff;
+  --chart-2: #ffbb33;
+  --chart-3: #2fd1c8;
+  --chart-4: #78a7ff;
+  --chart-5: #e45fac;
+  --chart-6: #ff7a63;
+  --chart-muted: #36406a;
+  --chart-grid: #1b2240;
+
+  --side-bg: #070a19;
+  --side-bg-2: #0e1330;
+  --side-text: #9097c0;
+  --side-text-strong: #ffffff;
+
+  --hero-bg: #1a2380;
+  --hero-text: #ffffff;
+  --hero-muted: rgba(255, 255, 255, 0.72);
+  --hero-line: rgba(255, 255, 255, 0.14);
+  --hero-chip: rgba(255, 255, 255, 0.1);
+  --hero-accent: #ffc23d;
+  --hero-negative-bg: #6b1c27;
+
+  --shadow-sm: none;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.02), 0 14px 34px -20px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 22px 54px -26px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
